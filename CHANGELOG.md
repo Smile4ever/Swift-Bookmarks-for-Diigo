@@ -1,4 +1,4 @@
-2026.12.02
+2026.12.2
 =====
 * The Swift Library on a phone (Firefox for Android): the bookmarks get the room. The side bar is a strip above them, with Start, All, Dead links, Trash... side by side and scrolled sideways; the tags are folded under Tags, a tap opens them (chosen tags stay in sight). The items of the menu at the top are on a line of their own, and the list has less room at its left and smaller pictures.
 * Fixed: a click on a tag in the list of suggestions below the Tags field closed the popup of adding or editing an item (a bookmark, note, image or PDF) without saving it. Selecting text in a field and letting go next to the popup no longer closes it either.
