@@ -33,9 +33,16 @@ function popupCard(headingKey, saveKey, busy = () => false) {
     e.preventDefault();
     shut();
   };
-  // a block, not `e.target == dialog && shut()`: an on… handler that returns false cancels the click, and so Save
+  // a block, not `e.target == dialog && shut()`: an on… handler that returns false cancels the click, and so Save.
+  // Only when the press began next to the card too: a click on a suggestion of the tags (library-search.js:
+  // autocomplete) hides the list at its mousedown, so the mouseup lands on what is under it, and the click then goes
+  // to what both have in common, the popup itself; the same for text selected in a field and let go next to the card.
+  let pressedNext = false;
+  dialog.onmousedown = e => {
+    pressedNext = e.target == dialog;
+  };
   dialog.onclick = e => {
-    if (e.target == dialog) shut();
+    if (e.target == dialog && pressedNext) shut();
   };
   dialog.className = 'popup';
   dialog.replaceChildren(card);
@@ -105,6 +112,7 @@ function addBookmark() {
   const frame = element('iframe');
   frame.src = browser.runtime.getURL('form/form.html');
   dialog.oncancel = null;
+  dialog.onmousedown = null;
   dialog.onclick = e => {
     if (e.target == dialog) dialog.close();
   };

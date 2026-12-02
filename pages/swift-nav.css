@@ -108,6 +108,39 @@ html {
   }
 }
 
+/* a phone: the logo, the add buttons and your picture on the first line; the items of the menu on a line of their own
+   below it, side by side, scrolled sideways when they don't fit, instead of one under the other next to the logo */
+@media (max-width: 600px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    padding: 8px 10px 0;
+  }
+
+  .MainNav .logo {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .MainNav ul {
+    order: 10;
+    flex: 0 0 100%;
+    flex-wrap: nowrap;
+    margin: 4px 0 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .MainNav li {
+    flex: none;
+    margin-right: 20px;
+    white-space: nowrap;
+  }
+
+  .MainNav .to-diigo {
+    display: none;
+  }
+}
+
 /* your name at the top right and its menu, as on diigo.com (user-menu.js): a ▴ after the name, the menu below it */
 .user-menu {
   position: relative;

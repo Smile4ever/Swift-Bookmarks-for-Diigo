@@ -39,7 +39,7 @@ const RECENT_TAGS = 9;
 const RELATED_TAGS = 10;
 const CLOUD_TAGS = 300;
 
-const side = {types: false, sort: 'top', related: 0};
+const side = {types: false, sort: 'top', related: 0, tagsOpen: false};
 
 // The trash and the lists of Clean up (Dead links, Duplicates, without a title) are lists of their own: the filters
 // chosen in the library (tags, site, search, + filters, private or public, when saved) don't follow into them, where
@@ -307,8 +307,21 @@ function showTags() {
   const searching = !!(state.query || state.tags.length || state.site || conditionTests().length);
   const wrapper = element('div', 'sideBarWrapper');
   // no tags beside the outliners, which have none
-  wrapper.append(navigation(), ...state.view == 'outliners' ? [] : [searching ? relatedTags() : topTags()]);
+  wrapper.append(navigation(), ...state.view == 'outliners' ? [] : [tagsToggle(searching ? relatedTags() : topTags())]);
   $('side').replaceChildren(wrapper);
+}
+
+// on a phone the tags are folded under their title, so the bookmarks get the room (library.css: max-width 760px); a tap
+// on Tags opens or folds them. Wider, the title is only a title: the CSS shows the tags whatever .open says.
+function tagsToggle(box) {
+  box.classList.toggle('open', side.tagsOpen);
+  const title = box.querySelector('.sideBarTitle > span');
+  title.classList.add('tags-toggle');
+  title.addEventListener('click', () => {
+    side.tagsOpen = !side.tagsOpen;
+    box.classList.toggle('open', side.tagsOpen);
+  });
+  return box;
 }
 
 // All tags: a cloud of the CLOUD_TAGS most used ones (Diigo's Top 300), in the order of the alphabet, the more

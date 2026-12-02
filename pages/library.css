@@ -383,6 +383,12 @@ button {
   padding: 2.5px;
 }
 
+@media (max-width: 600px) {
+  .MainNav .add-menu {
+    margin-right: 14px;
+  }
+}
+
 /* ---- what went wrong ---- */
 
 .problem {
@@ -3259,4 +3265,223 @@ a.selected .c-icon.kindle { background-position: -360px -50px; }
 a.title.no-link,
 .bullet-content a.diigo-item.no-link {
   cursor: pointer;
+}
+
+
+/* ---- a phone (760px and less): the bookmarks get the room, the side bar is a strip above them ----
+   The views (Start, All, Dead links, Trash...) side by side in one line, scrolled sideways; the tags folded under
+   their title (library-side.js: tagsToggle), a tap opens them as small boxes next to each other. The chosen tags stay
+   in sight, with × to take them away. */
+@media (max-width: 760px) {
+  .bar {
+    padding: 10px 0 8px;
+  }
+
+  .bar .inner {
+    gap: 4px 16px;
+  }
+
+  .bar h1 {
+    flex: 0 0 100%;
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .main {
+    padding-top: 4px;
+  }
+
+  .SideBar {
+    padding-bottom: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sideBarWrapper {
+    padding: 0 10px;
+  }
+
+  .sideBarNavigate {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 -10px;
+    padding: 0 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sideBarNavigate li,
+  .sideBarNavigate li.sub {
+    display: flex;
+    flex: none;
+    padding-left: 0;
+  }
+
+  .sideBarNavigate li a,
+  .sideBarNavigate li.sub a,
+  .sideBarNavigate li a.random-line {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    min-height: 0;
+    padding: 0 10px 0 6px;
+    font-size: 14px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+
+  .sideBarNavigate .c-icon {
+    width: 20px;
+    height: 20px;
+    margin: 0 5px 0 0;
+    background-size: 304px auto;
+  }
+
+  /* the icons of the add-on itself (data: SVGs) as large as Diigo's, now smaller */
+  .sideBarNavigate .c-icon:is(.home, .trash, .random, .dead, .duplicates) {
+    background-size: 17px;
+  }
+
+  .sideBarNavigate .c-icon.all { background-position: 0 -20px; }
+  .sideBarNavigate .c-icon.annotated { background-position: -40px -20px; }
+  .sideBarNavigate .selected > a .c-icon.all { background-position: -20px -20px; }
+  .sideBarNavigate .selected > a .c-icon.annotated { background-position: -60px -20px; }
+
+  .sideBarNavigate .c-icon.unread {
+    width: 8px;
+    height: 8px;
+    margin: 0 8px 0 6px;
+  }
+
+  .sideBarNavigate .sub .c-icon:not(.outliners) {
+    width: 18px;
+    height: 18px;
+    background-size: 380px auto;
+  }
+
+  /* ▾ of All after its name, not over the next view */
+  .sideBarNavigate .expand {
+    position: static;
+    order: 1;
+    padding: 0 0 0 4px;
+  }
+
+  /* the count next to the name, not past it, where the next view is */
+  .UnreadLabel .count {
+    display: inline-block;
+    position: static;
+    margin-left: 4px;
+    vertical-align: 1px;
+  }
+
+  .sideBarTitle {
+    height: 36px;
+    margin-top: 0;
+    padding-left: 6px;
+    font-size: 14px;
+    line-height: 36px;
+  }
+
+  .sideBarTitle .tags-toggle {
+    cursor: pointer;
+  }
+
+  .sideBarTitle .tags-toggle::after {
+    content: " ▸";
+    color: var(--grey);
+    font-size: 12px;
+  }
+
+  :is(.topTags, .relatedTagsWrapper).open .tags-toggle::after {
+    content: " ▾";
+  }
+
+  :is(.topTags, .relatedTagsWrapper) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+
+  :is(.topTags, .relatedTagsWrapper) > .sideBarTitle {
+    flex: 0 0 100%;
+  }
+
+  /* folded: only the title, and the tags chosen */
+  :is(.topTags, .relatedTagsWrapper):not(.open) > :not(.sideBarTitle, .tagLine.selected) {
+    display: none;
+  }
+
+  :is(.topTags, .relatedTagsWrapper):not(.open):not(:has(> .tagLine.selected)) {
+    padding-bottom: 0;
+  }
+
+  .tagLine {
+    margin: 0;
+    border: 1px solid var(--box);
+    border-radius: 2px;
+  }
+
+  .tagLine .tagArea {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+  }
+
+  .tagLine .tagName {
+    max-width: 160px;
+  }
+
+  .tagLine .tagCount {
+    float: none;
+    color: var(--grey);
+  }
+
+  .tagLine .renameTag,
+  .tagLine .removeTag {
+    position: static;
+  }
+
+  .moreTagsLine,
+  .pageCtrl {
+    flex: 0 0 100%;
+    margin-top: 4px;
+  }
+
+  .moreTagsLine {
+    text-align: left;
+  }
+
+  /* on one line, not squeezed next to the empty places of the notice */
+  .library-total {
+    flex: 1 1 auto;
+  }
+
+  /* no room kept at the left for the box of Bulk edit while it's off */
+  .item {
+    padding: 12px 4px 10px;
+  }
+
+  .item:has(> .pick) {
+    padding-left: 36px;
+  }
+
+  .item-thumb {
+    width: 64px;
+    height: 48px;
+    margin-right: 10px;
+  }
+
+  .item-thumb.icon {
+    padding: 10px 18px;
+  }
+
+  .item-thumb.placeholder {
+    font-size: 20px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
 }
